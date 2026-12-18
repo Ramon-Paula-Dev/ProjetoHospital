@@ -9,17 +9,24 @@ const port = 3001;
 app.use(cors());
 app.use(express.json());
 
+function requiredEnv(name) {
+  const value = process.env[name];
+  if (!value || !value.trim()) throw new Error('Missing configuration: ' + name);
+  return value;
+}
+
+const JWT_SECRET = requiredEnv('JWT_SECRET');
 const pool = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: '10.%7Mpa?6~V',
-  database: 'hospital',
+  host: requiredEnv('DB_HOST'),
+  user: requiredEnv('DB_USER'),
+  password: requiredEnv('DB_PASSWORD'),
+  database: requiredEnv('DB_NAME'),
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
 });
 
-const JWT_SECRET = '(o[26ofY48oj{ddde@i$~8^l%'; 
+
 
 function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization'];

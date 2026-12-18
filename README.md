@@ -1,16 +1,34 @@
-# React + Vite
+# Gestão hospitalar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto acadêmico em equipe. A interface em React organiza o acesso de pacientes, funcionários e administradores. A API Express usa MySQL e atende fluxos de cadastro, gestão de salas e alocação de leitos.
 
-Currently, two official plugins are available:
+## Executar em ambiente de desenvolvimento
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 22.12+ e uma instância MySQL com o esquema do projeto e dados fictícios. A API não cria o esquema automaticamente. A partir da raiz, execute no primeiro terminal:
 
-## React Compiler
+```sh
+cd src/Back
+npm install
+cp .env.example .env
+```
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Preencha o arquivo local com os dados da instância de desenvolvimento. Gere um segredo JWT exclusivo com `openssl rand -hex 32`. Não reutilize valores de outras instalações. Para iniciar a API na porta 3001:
 
-## Expanding the ESLint configuration
+```sh
+node --env-file=.env server.js
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Em outro terminal, a partir da raiz:
+
+```sh
+npm install
+npm run dev
+```
+
+Abra o endereço mostrado pelo Vite. Para verificar o frontend, use `npm run lint` e `npm run build`. O script de testes do backend ainda é um marcador.
+
+## Roteiro de demonstração
+
+Com uma conta administrativa de teste, abra o cadastro de salas, registre uma sala fictícia e confira a listagem após recarregar. Use somente dados sintéticos.
+
+[Componente de cadastro de salas](src/Front/components/ConteudosDashBoard/CadastroDeSalas.jsx) · [API](src/Back/server.js)
